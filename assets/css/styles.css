@@ -2325,3 +2325,24 @@ body.is-ready .hero-wall { opacity: 1; }
 .nav-links a.active::after { transform: scaleX(0); }
 .nav-links a:hover::after,
 .nav-links a:focus-visible::after { transform: scaleX(1); }
+
+/* Client reviews slide sideways (owner, 2026-12-02): a scroll-snap row, 3 cards in view on wide screens,
+   2 on tablets, 1 on phones. main.js moves it with the arrows and on a timer. */
+.testimonials {
+  display: flex;
+  grid-template-columns: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  padding: 6px 2px 34px;
+  margin: -6px -2px -34px;
+}
+.testimonials::-webkit-scrollbar { display: none; }
+.testimonials > .quote-card { flex: 0 0 100%; scroll-snap-align: start; }
+@media (min-width: 720px) { .testimonials > .quote-card { flex-basis: calc((100% - 18px) / 2); } }
+@media (min-width: 981px) { .testimonials > .quote-card { flex-basis: calc((100% - 36px) / 3); } }
+.review-shot-card { justify-content: flex-start; }
+.review-shot-card figcaption { margin-top: auto; }
+.review-shot-card .review-shot { margin-block: auto; }

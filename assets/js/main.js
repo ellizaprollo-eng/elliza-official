@@ -642,24 +642,39 @@ document.querySelectorAll('.service-row').forEach(row => {
   });
 });
 
-// Testimonial slider
-const testimonialCards = [...document.querySelectorAll('.quote-card')];
-const prevBtn = document.getElementById('testimonialPrev');
-const nextBtn = document.getElementById('testimonialNext');
-let testimonialIndex = 0;
-
-function renderTestimonials() {
-  const mobile = window.innerWidth < 720;
-  testimonialCards.forEach((card, index) => {
-    card.style.display = !mobile || index === testimonialIndex ? '' : 'none';
-  });
-  prevBtn.style.display = mobile ? '' : 'none';
-  nextBtn.style.display = mobile ? '' : 'none';
-}
-prevBtn.addEventListener('click', () => { testimonialIndex = (testimonialIndex - 1 + testimonialCards.length) % testimonialCards.length; renderTestimonials(); });
-nextBtn.addEventListener('click', () => { testimonialIndex = (testimonialIndex + 1) % testimonialCards.length; renderTestimonials(); });
-window.addEventListener('resize', renderTestimonials);
-renderTestimonials();
+// Testimonial slider: a sideways scroll-snap row. The arrows move one card, and it slides on its own
+// every 5 s (not with reduced motion, and not while hovered, focused, off screen or with a review open).
+(() => {
+  const track = document.querySelector('.testimonials');
+  const prevBtn = document.getElementById('testimonialPrev');
+  const nextBtn = document.getElementById('testimonialNext');
+  if (!track || !prevBtn || !nextBtn) return;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slide = dir => {
+    const cards = track.querySelectorAll('.quote-card');
+    const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+    const max = track.scrollWidth - track.clientWidth;
+    let to = track.scrollLeft + dir * step;
+    if (dir > 0 && track.scrollLeft >= max - 4) to = 0;
+    if (dir < 0 && track.scrollLeft <= 4) to = max;
+    track.scrollTo({ left: to, behavior: still ? 'auto' : 'smooth' });
+  };
+  let timer = 0, onScreen = false;
+  const stop = () => clearInterval(timer);
+  const start = () => {
+    stop();
+    if (still) return;
+    timer = setInterval(() => {
+      const wrap = track.parentElement;
+      if (!onScreen || document.hidden || wrap.matches(':hover, :focus-within') || document.querySelector('dialog[open]')) return;
+      slide(1);
+    }, 5000);
+  };
+  prevBtn.addEventListener('click', () => { slide(-1); start(); });
+  nextBtn.addEventListener('click', () => { slide(1); start(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }, { threshold: .3 }).observe(track);
+  start();
+})();
 
 // Scroll reveal and animated counters
 const observer = new IntersectionObserver(entries => {
