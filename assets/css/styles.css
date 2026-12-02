@@ -2359,7 +2359,7 @@ body.is-ready .hero-wall { opacity: 1; }
 }
 #testimonialPrev { left: -21px; }
 #testimonialNext { right: -21px; }
+/* Phones: no arrows. The row slides on its own and can be swiped back (owner, 2026-12-02). */
 @media (max-width: 719px) {
-  #testimonialPrev { left: -10px; }
-  #testimonialNext { right: -10px; }
+  .testimonial-controls button { display: none; }
 }

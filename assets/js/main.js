@@ -672,6 +672,8 @@ document.querySelectorAll('.service-row').forEach(row => {
   };
   prevBtn.addEventListener('click', () => { slide(-1); start(); });
   nextBtn.addEventListener('click', () => { slide(1); start(); });
+  // A swipe or drag restarts the 5 s wait, so the row does not jump while someone is reading.
+  track.addEventListener('pointerdown', start, { passive: true });
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }, { threshold: .3 }).observe(track);
   start();
 })();
