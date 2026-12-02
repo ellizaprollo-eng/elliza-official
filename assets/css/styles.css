@@ -2346,3 +2346,20 @@ body.is-ready .hero-wall { opacity: 1; }
 .review-shot-card { justify-content: flex-start; }
 .review-shot-card figcaption { margin-top: auto; }
 .review-shot-card .review-shot { margin-block: auto; }
+
+/* Slider arrows sit on the left and right edges of the row, centred on the cards (owner, 2026-12-02).
+   top/left instead of transform: main.js moves these buttons with transform on hover. */
+.testimonial-controls { display: contents; }
+.testimonial-controls button {
+  position: absolute;
+  top: calc(50% - 21px);
+  z-index: 3;
+  background: var(--card);
+  box-shadow: 0 8px 22px -10px rgba(0,0,0,.45);
+}
+#testimonialPrev { left: -21px; }
+#testimonialNext { right: -21px; }
+@media (max-width: 719px) {
+  #testimonialPrev { left: -10px; }
+  #testimonialNext { right: -10px; }
+}
