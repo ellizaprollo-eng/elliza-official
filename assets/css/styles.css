@@ -2359,6 +2359,11 @@ body.is-ready .hero-wall { opacity: 1; }
 }
 #testimonialPrev { left: -21px; }
 #testimonialNext { right: -21px; }
+/* Narrow side gutters: keep the arrows on screen so the page never scrolls sideways. */
+@media (max-width: 1340px) {
+  #testimonialPrev { left: -8px; }
+  #testimonialNext { right: -8px; }
+}
 /* Phones: no arrows. The row slides on its own and can be swiped back (owner, 2026-12-02). */
 @media (max-width: 719px) {
   .testimonial-controls button { display: none; }
